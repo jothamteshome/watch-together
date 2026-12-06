@@ -23,6 +23,10 @@ services:
     env_file: backend/.env
     ports:
       - "9802:9802"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9802/health"]
+      interval: 5s
+      retries: 5
 
   watch-together-frontend:
     container_name: watch-together-frontend
