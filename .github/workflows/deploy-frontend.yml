@@ -20,6 +20,7 @@ jobs:
       working_directory: frontend
       build_env: |
         VITE_APP_BACKEND_URL=${{ vars.VITE_APP_BACKEND_URL }}
+      content_security_policy: ${{ vars.CONTENT_SECURITY_POLICY }}
     secrets:
       AWS_STATIC_SITE_ROLE_TO_ASSUME: ${{ secrets.AWS_STATIC_SITE_ROLE_TO_ASSUME }}
       HOSTED_ZONE_NAME: ${{ secrets.HOSTED_ZONE_NAME }}
