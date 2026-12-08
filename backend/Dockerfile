@@ -24,4 +24,6 @@ RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
 
+USER node
+
 CMD ["node", "--max-old-space-size=384", "dist/server.js"]
